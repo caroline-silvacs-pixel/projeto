@@ -1,73 +1,108 @@
+Este é um site HTML completo para uma loja de jogos, com catálogo de produtos, carrinho de compras funcional e a identidade da cidade de Pedras de Fogo.
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>☕ Café & Prosa · Pedras de Fogo</title>
+    <title>🎮 GameStore · Pedras de Fogo</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: system-ui, 'Segoe UI', 'Helvetica Neue', sans-serif;
+            font-family: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
         }
 
         body {
-            background: #f7f2eb;
-            color: #2b241e;
-            padding: 2rem 1rem;
+            background: #f0ebe5;
+            color: #1f1a16;
+            padding: 1.5rem 1rem;
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1280px;
             margin: 0 auto;
-            background: #fffcf8;
+            background: #fcf9f6;
             border-radius: 48px;
-            box-shadow: 0 20px 40px -12px rgba(0,0,0,0.08);
-            padding: 2.5rem 2rem;
+            box-shadow: 0 20px 48px -12px rgba(0,0,0,0.06);
+            padding: 2rem 2rem;
         }
 
-        /* cabeçalho aconchegante */
-        .cafe-header {
+        /* cabeçalho */
+        .header {
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 2px solid #e7dbcf;
+            border-bottom: 2px solid #e2d4c6;
             padding-bottom: 1.5rem;
-            margin-bottom: 2.2rem;
+            margin-bottom: 2rem;
+            gap: 1rem;
         }
 
-        .cafe-header h1 {
-            font-size: 2.8rem;
-            font-weight: 500;
+        .header h1 {
+            font-size: 2.4rem;
+            font-weight: 600;
+            color: #2d1f13;
             letter-spacing: -0.5px;
-            color: #3f2e1e;
         }
 
-        .cafe-header h1 span {
-            background: #e7dbcf;
-            padding: 0.1rem 1rem;
-            border-radius: 60px;
-            font-size: 1.2rem;
-            font-weight: 300;
-            margin-left: 10px;
-            color: #4d3826;
+        .header h1 small {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: #6b5a48;
+            margin-top: 0.1rem;
         }
 
-        .cafe-tagline {
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .cart-btn {
             background: #dacfc1;
+            border: none;
             padding: 0.6rem 1.6rem;
             border-radius: 60px;
-            font-weight: 500;
-            color: #2f241b;
-            font-size: 1.1rem;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #2d1f13;
+            cursor: pointer;
+            transition: 0.15s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
             box-shadow: 0 2px 6px rgba(0,0,0,0.02);
         }
 
-        /* banner da cafeteria */
-        .hero-banner {
-            background: #e5d6c6;
+        .cart-btn:hover {
+            background: #cbb7a4;
+            transform: scale(1.02);
+        }
+
+        .cart-badge {
+            background: #4a3828;
+            color: #f5ede6;
+            border-radius: 40px;
+            padding: 0.1rem 0.7rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .city-tag {
+            background: #e5d8cb;
+            padding: 0.3rem 1.4rem;
+            border-radius: 60px;
+            font-size: 0.95rem;
+            color: #2f241b;
+        }
+
+        /* banner */
+        .store-banner {
+            background: #e5d8cb;
             border-radius: 32px;
             padding: 1.8rem 2.2rem;
             margin-bottom: 2.8rem;
@@ -77,107 +112,269 @@
             justify-content: space-between;
         }
 
-        .hero-banner p {
+        .store-banner p {
             font-size: 1.2rem;
-            max-width: 580px;
-            color: #392e23;
+            max-width: 600px;
+            color: #352b21;
         }
 
-        .hero-banner .emoji-badge {
+        .store-banner .emoji-badge {
             font-size: 2.6rem;
-            background: #d6c4b2;
-            padding: 0.3rem 1.4rem;
+            background: #d3c2b0;
+            padding: 0.3rem 1.6rem;
             border-radius: 60px;
             letter-spacing: 3px;
         }
 
-        /* seção cardápio – cafeteria */
-        .menu-section {
-            background: #fcf8f3;
+        /* catálogo de jogos */
+        .games-section {
+            background: #faf5ef;
             border-radius: 36px;
             padding: 2rem 2rem;
-            border: 1px solid #eee3d8;
+            border: 1px solid #ede3d8;
             margin-bottom: 2.5rem;
         }
 
-        .menu-section h2 {
-            font-size: 2.2rem;
+        .games-section h2 {
+            font-size: 2rem;
             font-weight: 450;
             color: #3d2c1d;
             display: flex;
             align-items: center;
             gap: 12px;
-            border-bottom: 2px dashed #ddd0c1;
+            border-bottom: 2px dashed #dccfc1;
             padding-bottom: 1.2rem;
             margin-bottom: 2rem;
         }
 
-        .menu-grid {
+        .games-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
             gap: 1.8rem;
         }
 
-        .menu-card {
+        .game-card {
             background: #f7efe7;
-            padding: 1.4rem 1.2rem 1.6rem;
+            padding: 1.2rem 1rem 1.4rem;
             border-radius: 28px;
-            transition: 0.15s ease;
             border: 1px solid #e5d7c9;
+            transition: 0.15s ease;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
-        .menu-card:hover {
+        .game-card:hover {
             background: #fffaf5;
             border-color: #cbb5a0;
-            transform: translateY(-3px);
-            box-shadow: 0 10px 18px rgba(80, 60, 40, 0.04);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(80, 60, 40, 0.04);
         }
 
-        .menu-card .item-name {
-            font-size: 1.35rem;
-            font-weight: 570;
+        .game-icon {
+            font-size: 3.4rem;
+            line-height: 1;
+            margin-bottom: 0.2rem;
+        }
+
+        .game-title {
+            font-size: 1.2rem;
+            font-weight: 600;
             color: #3f2e1e;
+        }
+
+        .game-desc {
+            font-size: 0.8rem;
+            color: #5f4d3b;
+            margin: 0.3rem 0 0.4rem;
+            border-top: 1px solid #e2d2c2;
+            padding-top: 0.3rem;
+            width: 100%;
+        }
+
+        .game-price {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #2d1f13;
+            margin: 0.2rem 0 0.5rem;
+        }
+
+        .add-btn {
+            background: #c4b09b;
+            border: none;
+            padding: 0.3rem 1.6rem;
+            border-radius: 60px;
+            font-weight: 500;
+            color: #1f1813;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.1s;
+            width: 100%;
+            max-width: 140px;
+        }
+
+        .add-btn:hover {
+            background: #b19b84;
+            transform: scale(1.02);
+        }
+
+        .add-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* carrinho - modal */
+        .cart-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(4px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 1.5rem;
+        }
+
+        .cart-overlay.open {
+            display: flex;
+        }
+
+        .cart-modal {
+            background: #fcf9f6;
+            max-width: 560px;
+            width: 100%;
+            border-radius: 40px;
+            padding: 2rem 2rem 1.8rem;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-modal h2 {
+            font-size: 1.8rem;
+            font-weight: 500;
+            color: #3d2c1d;
+            border-bottom: 2px solid #e2d4c6;
+            padding-bottom: 0.8rem;
+            margin-bottom: 1.2rem;
             display: flex;
             justify-content: space-between;
-            align-items: baseline;
+            align-items: center;
         }
 
-        .menu-card .item-price {
-            background: #dacfc1;
-            padding: 0.2rem 0.9rem;
-            border-radius: 40px;
-            font-size: 0.95rem;
+        .cart-close {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #6b5a48;
+            padding: 0 0.5rem;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 0.2rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.7rem 0;
+            border-bottom: 1px solid #ede3d8;
+        }
+
+        .cart-item-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-item-title {
             font-weight: 500;
-            color: #2f241b;
+            color: #2d1f13;
         }
 
-        .menu-card .item-desc {
-            margin: 0.5rem 0 0.2rem;
+        .cart-item-price {
+            font-size: 0.9rem;
             color: #5f4d3b;
-            font-size: 0.92rem;
-            border-top: 1px solid #e2d2c2;
-            padding-top: 0.6rem;
         }
 
-        .menu-card .item-tag {
-            display: inline-block;
-            margin-top: 0.5rem;
-            background: #ddd0c1;
-            font-size: 0.65rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            padding: 0.2rem 0.9rem;
+        .cart-item-remove {
+            background: #e5d8cb;
+            border: none;
             border-radius: 30px;
-            color: #3d2e1d;
+            padding: 0.2rem 0.9rem;
+            cursor: pointer;
+            font-size: 0.8rem;
+            color: #3d2c1d;
+            transition: 0.1s;
         }
 
-        .menu-card .cafe-icon {
-            font-size: 1.2rem;
-            margin-right: 4px;
+        .cart-item-remove:hover {
+            background: #d3c2b0;
         }
 
-        /* rodapé com localização e horários */
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 1.3rem;
+            border-top: 2px solid #dccfc1;
+            padding-top: 1rem;
+            margin-top: 0.4rem;
+            color: #2d1f13;
+        }
+
+        .cart-actions {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1.2rem;
+        }
+
+        .cart-actions button {
+            flex: 1;
+            padding: 0.6rem;
+            border: none;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+
+        .btn-checkout {
+            background: #4a3828;
+            color: #f5ede6;
+        }
+
+        .btn-checkout:hover {
+            background: #36281b;
+        }
+
+        .btn-clear {
+            background: #e5d8cb;
+            color: #2d1f13;
+        }
+
+        .btn-clear:hover {
+            background: #d3c2b0;
+        }
+
+        .empty-cart {
+            text-align: center;
+            color: #6b5a48;
+            padding: 2rem 0;
+            font-size: 1.1rem;
+        }
+
+        /* rodapé */
         .footer-info {
             display: flex;
             flex-wrap: wrap;
@@ -186,7 +383,7 @@
             background: #e8dbcf;
             border-radius: 40px;
             padding: 2rem 2.2rem;
-            margin-top: 2rem;
+            margin-top: 1.5rem;
         }
 
         .footer-info div {
@@ -198,20 +395,11 @@
             color: #3d2c1c;
             margin-bottom: 0.6rem;
             font-size: 1.1rem;
-            letter-spacing: 0.3px;
         }
 
-        .footer-info p, .footer-info a {
+        .footer-info p {
             color: #4d3a28;
-            text-decoration: none;
-            display: block;
             margin: 0.25rem 0;
-        }
-
-        .footer-info .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
         }
 
         .small-note {
@@ -226,151 +414,272 @@
 
         @media (max-width: 640px) {
             .container { padding: 1.5rem 1rem; }
-            .cafe-header { flex-direction: column; align-items: start; gap: 0.8rem; }
-            .cafe-header h1 { font-size: 2rem; }
-            .cafe-header h1 span { font-size: 1rem; margin-left: 0; display: inline-block; margin-top: 4px; }
-            .hero-banner { flex-direction: column; align-items: start; gap: 0.8rem; }
-            .menu-section { padding: 1.2rem; }
-            .menu-card .item-name { font-size: 1.2rem; }
+            .header { flex-direction: column; align-items: start; gap: 0.8rem; }
+            .header h1 { font-size: 2rem; }
+            .store-banner { flex-direction: column; align-items: start; gap: 0.8rem; }
+            .games-section { padding: 1.2rem; }
+            .cart-modal { padding: 1.5rem; }
         }
     </style>
 </head>
 <body>
 <div class="container">
 
-    <!-- cabeçalho cafeteria -->
-    <header class="cafe-header">
+    <!-- cabeçalho -->
+    <header class="header">
         <h1>
-            ☕ Café & Prosa
-            <span>Pedras de Fogo</span>
+            🎮 GameStore
+            <small>Pedras de Fogo · Paraíba</small>
         </h1>
-        <span class="cafe-tagline">✨ grãos especiais · ambiente aconchegante</span>
+        <div class="header-actions">
+            <span class="city-tag">🕹️ loja local</span>
+            <button class="cart-btn" id="openCartBtn">
+                🛒 Carrinho
+                <span class="cart-badge" id="cartCount">0</span>
+            </button>
+        </div>
     </header>
 
-    <!-- destaque -->
-    <div class="hero-banner">
+    <!-- banner -->
+    <div class="store-banner">
         <p>
-            <strong>Bem-vindo à nossa cafeteria</strong> em Pedras de Fogo! 
-            Aqui o café é fresco, o pão é quentinho e a prosa é boa. 
-            Venha provar nossos sabores artesanais.
+            <strong>Os melhores jogos estão em Pedras de Fogo!</strong> 
+            🎮 Compre seus títulos favoritos e apoie o comércio local.
+            Adicione ao carrinho e finalize sua compra.
         </p>
-        <span class="emoji-badge">☕🥐🍰</span>
+        <span class="emoji-badge">🎯👾💥</span>
     </div>
 
-    <!-- CARDÁPIO DA CAFETERIA -->
-    <section class="menu-section">
+    <!-- catálogo de jogos -->
+    <section class="games-section">
         <h2>
-            <span>📋 Cardápio</span>
-            <span style="font-size: 0.85rem; font-weight: 300; margin-left: auto; background: #e7dbcf; padding: 0.2rem 1.2rem; border-radius: 30px;">feito com carinho</span>
+            <span>📀 Catálogo</span>
+            <span style="font-size: 0.85rem; font-weight: 300; margin-left: auto; background: #e7dbcf; padding: 0.2rem 1.2rem; border-radius: 30px;">+8 jogos</span>
         </h2>
 
-        <div class="menu-grid">
-            <!-- item café -->
-            <div class="menu-card">
-                <div class="item-name">
-                    <span><span class="cafe-icon">☕</span> Café expresso</span>
-                    <span class="item-price">R$ 6</span>
-                </div>
-                <div class="item-desc">Café 100% arábica, torra média, encorpado e aroma intenso.</div>
-                <span class="item-tag">⭐ tradicional</span>
-            </div>
-
-            <div class="menu-card">
-                <div class="item-name">
-                    <span><span class="cafe-icon">🥛</span> Cappuccino</span>
-                    <span class="item-price">R$ 10</span>
-                </div>
-                <div class="item-desc">Espresso, leite vaporizado, espuma cremosa e canela.</div>
-                <span class="item-tag">☁️ cremoso</span>
-            </div>
-
-            <div class="menu-card">
-                <div class="item-name">
-                    <span><span class="cafe-icon">🍫</span> Mocaccino</span>
-                    <span class="item-price">R$ 12</span>
-                </div>
-                <div class="item-desc">Café, chocolate derretido, leite e chantilly.</div>
-                <span class="item-tag">🍫 indulgente</span>
-            </div>
-
-            <div class="menu-card">
-                <div class="item-name">
-                    <span><span class="cafe-icon">🧊</span> Café gelado</span>
-                    <span class="item-price">R$ 9</span>
-                </div>
-                <div class="item-desc">Café coado na hora com gelo, leite e calda de baunilha.</div>
-                <span class="item-tag">❄️ refrescante</span>
-            </div>
-
-            <!-- comidas -->
-            <div class="menu-card">
-                <div class="item-name">
-                    <span><span class="cafe-icon">🥐</span> Croissant</span>
-                    <span class="item-price">R$ 8</span>
-                </div>
-                <div class="item-desc">Massa folhada, amanteigada, assada na hora.</div>
-                <span class="item-tag">🇫🇷 francês</span>
-            </div>
-
-            <div class="menu-card">
-                <div class="item-name">
-                    <span><span class="cafe-icon">🥧</span> Torta de limão</span>
-                    <span class="item-price">R$ 11</span>
-                </div>
-                <div class="item-desc">Massa crocante, recheio cítrico e merengue.</div>
-                <span class="item-tag">🍋 sobremesa</span>
-            </div>
-
-            <div class="menu-card">
-                <div class="item-name">
-                    <span><span class="cafe-icon">🍞</span> Pão de queijo</span>
-                    <span class="item-price">R$ 7</span>
-                </div>
-                <div class="item-desc">Pão de queijo mineiro, quentinho e com queijo curado.</div>
-                <span class="item-tag">🧀 tradicional</span>
-            </div>
-
-            <div class="menu-card">
-                <div class="item-name">
-                    <span><span class="cafe-icon">🥪</span> Sanduíche natural</span>
-                    <span class="item-price">R$ 14</span>
-                </div>
-                <div class="item-desc">Pão integral, peito de peru, queijo branco, alface e tomate.</div>
-                <span class="item-tag">🥗 leve</span>
-            </div>
-        </div>
-
-        <!-- rodapé do cardápio -->
-        <div style="margin-top: 2rem; font-size: 0.9rem; color: #5f4d3a; text-align: right; border-top: 1px solid #e3d6c9; padding-top: 1rem;">
-            <span>📌 todos os cafés com grãos selecionados · opções com leite vegetal disponíveis</span>
+        <div class="games-grid" id="gamesGrid">
+            <!-- os jogos serão inseridos via JS -->
         </div>
     </section>
 
-    <!-- rodapé com informações -->
+    <!-- rodapé -->
     <footer class="footer-info">
         <div>
-            <h3>📍 Café & Prosa</h3>
-            <p>Rua da Praça, 42 · Centro</p>
+            <h3>📍 GameStore</h3>
+            <p>Rua Principal, 123 · Centro</p>
             <p>Pedras de Fogo - PB</p>
-            <p style="margin-top: 0.4rem;">🕑 Seg–Sáb: 8h – 21h</p>
         </div>
         <div>
             <h3>📞 contato</h3>
-            <span class="contact-item">📱 (83) 9 9999-0001</span>
-            <span class="contact-item">📧 cafe@pedrasdefogo.pb</span>
-            <span class="contact-item">📷 @cafeprosa.pb</span>
+            <p>📱 (83) 9 9999-7777</p>
+            <p>📧 games@pedras.pb</p>
+            <p>🕑 Seg–Sáb: 10h – 20h</p>
         </div>
         <div>
-            <h3>🍽️ especialidades</h3>
-            <p>☕ cafés especiais</p>
-            <p>🥐 pães e tortas</p>
-            <p>🧃 sucos naturais</p>
+            <h3>🎮 plataformas</h3>
+            <p>💻 PC · 🎮 Console · 📱 Mobile</p>
+            <p>🔹 físicos e digitais</p>
         </div>
         <div class="small-note">
-            &copy; 2026 · Café & Prosa · Pedras de Fogo · um lugar para saborear a vida
+            &copy; 2026 · GameStore · Pedras de Fogo · diversão para todos
         </div>
     </footer>
 
 </div>
+
+<!-- modal do carrinho -->
+<div class="cart-overlay" id="cartOverlay">
+    <div class="cart-modal">
+        <h2>
+            🛒 Seu carrinho
+            <button class="cart-close" id="closeCartBtn">✕</button>
+        </h2>
+        <div class="cart-items" id="cartItemsContainer">
+            <!-- itens renderizados via JS -->
+            <div class="empty-cart">🛍️ Seu carrinho está vazio</div>
+        </div>
+        <div class="cart-total">
+            <span>Total</span>
+            <span id="cartTotalPrice">R$ 0,00</span>
+        </div>
+        <div class="cart-actions">
+            <button class="btn-clear" id="clearCartBtn">🗑️ Limpar</button>
+            <button class="btn-checkout" id="checkoutBtn">✅ Finalizar compra</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ---------- DADOS DOS JOGOS ----------
+        const games = [
+            { id: 1, title: 'Cyberpunk 2077', desc: 'RPG futurista em mundo aberto.', price: 199.90, icon: '🔫' },
+            { id: 2, title: 'The Witcher 3', desc: 'Caçador de monstros em terras perigosas.', price: 149.90, icon: '⚔️' },
+            { id: 3, title: 'Minecraft', desc: 'Construa, explore e sobreviva.', price: 89.90, icon: '⛏️' },
+            { id: 4, title: 'FIFA 24', desc: 'Futebol com gráficos realistas.', price: 249.90, icon: '⚽' },
+            { id: 5, title: 'God of War', desc: 'Ação épica na mitologia nórdica.', price: 179.90, icon: '🪓' },
+            { id: 6, title: 'Stardew Valley', desc: 'Vida no campo com muito charme.', price: 39.90, icon: '🌾' },
+            { id: 7, title: 'Elden Ring', desc: 'RPG desafiador com mundo aberto.', price: 229.90, icon: '🐉' },
+            { id: 8, title: 'Hollow Knight', desc: 'Metroidvania sombrio e artístico.', price: 54.90, icon: '🦋' }
+        ];
+
+        // ---------- ESTADO DO CARRINHO ----------
+        let cart = []; // cada item: { id, title, price, icon }
+
+        // ---------- ELEMENTOS DOM ----------
+        const gamesGrid = document.getElementById('gamesGrid');
+        const cartItemsContainer = document.getElementById('cartItemsContainer');
+        const cartTotalPrice = document.getElementById('cartTotalPrice');
+        const cartCount = document.getElementById('cartCount');
+        const openCartBtn = document.getElementById('openCartBtn');
+        const closeCartBtn = document.getElementById('closeCartBtn');
+        const cartOverlay = document.getElementById('cartOverlay');
+        const clearCartBtn = document.getElementById('clearCartBtn');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+
+        // ---------- RENDERIZAR CATÁLOGO ----------
+        function renderGames() {
+            gamesGrid.innerHTML = '';
+            games.forEach(game => {
+                const card = document.createElement('div');
+                card.className = 'game-card';
+                card.innerHTML = `
+                    <div class="game-icon">${game.icon}</div>
+                    <div class="game-title">${game.title}</div>
+                    <div class="game-desc">${game.desc}</div>
+                    <div class="game-price">R$ ${game.price.toFixed(2)}</div>
+                    <button class="add-btn" data-id="${game.id}">+ Adicionar</button>
+                `;
+                gamesGrid.appendChild(card);
+            });
+
+            // eventos de adicionar
+            document.querySelectorAll('.add-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    const id = parseInt(this.dataset.id);
+                    const game = games.find(g => g.id === id);
+                    if (game) addToCart(game);
+                });
+            });
+        }
+
+        // ---------- FUNÇÕES DO CARRINHO ----------
+        function addToCart(game) {
+            const existing = cart.find(item => item.id === game.id);
+            if (existing) {
+                // se já existir, apenas avisamos (não incrementamos quantidade para simplicidade)
+                alert(`"${game.title}" já está no carrinho.`);
+                return;
+            }
+            cart.push({ 
+                id: game.id, 
+                title: game.title, 
+                price: game.price, 
+                icon: game.icon 
+            });
+            updateCartUI();
+            // feedback visual
+            const btn = document.querySelector(`.add-btn[data-id="${game.id}"]`);
+            if (btn) {
+                btn.textContent = '✓ Adicionado';
+                setTimeout(() => btn.textContent = '+ Adicionar', 800);
+            }
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartUI();
+        }
+
+        function clearCart() {
+            if (cart.length === 0) return;
+            if (confirm('Limpar todo o carrinho?')) {
+                cart = [];
+                updateCartUI();
+            }
+        }
+
+        function getTotal() {
+            return cart.reduce((sum, item) => sum + item.price, 0);
+        }
+
+        // ---------- ATUALIZAR UI DO CARRINHO ----------
+        function updateCartUI() {
+            // badge
+            cartCount.textContent = cart.length;
+
+            // total
+            const total = getTotal();
+            cartTotalPrice.textContent = `R$ ${total.toFixed(2)}`;
+
+            // lista de itens
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `<div class="empty-cart">🛍️ Seu carrinho está vazio</div>`;
+                return;
+            }
+
+            cartItemsContainer.innerHTML = '';
+            cart.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'cart-item';
+                div.innerHTML = `
+                    <div class="cart-item-info">
+                        <span class="cart-item-title">${item.icon} ${item.title}</span>
+                        <span class="cart-item-price">R$ ${item.price.toFixed(2)}</span>
+                    </div>
+                    <button class="cart-item-remove" data-id="${item.id}">Remover</button>
+                `;
+                cartItemsContainer.appendChild(div);
+            });
+
+            // eventos de remover
+            document.querySelectorAll('.cart-item-remove').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.dataset.id);
+                    removeFromCart(id);
+                });
+            });
+        }
+
+        // ---------- MODAL ----------
+        function openCart() {
+            cartOverlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCart() {
+            cartOverlay.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        // ---------- EVENTOS ----------
+        openCartBtn.addEventListener('click', openCart);
+        closeCartBtn.addEventListener('click', closeCart);
+        cartOverlay.addEventListener('click', function(e) {
+            if (e.target === this) closeCart();
+        });
+
+        clearCartBtn.addEventListener('click', clearCart);
+
+        checkoutBtn.addEventListener('click', function() {
+            if (cart.length === 0) {
+                alert('Seu carrinho está vazio! Adicione alguns jogos.');
+                return;
+            }
+            const total = getTotal();
+            alert(`✅ Compra finalizada com sucesso!\nTotal: R$ ${total.toFixed(2)}\nObrigado por comprar em Pedras de Fogo! 🎮`);
+            cart = [];
+            updateCartUI();
+            closeCart();
+        });
+
+        // ---------- INICIALIZAR ----------
+        renderGames();
+        updateCartUI();
+
+    })();
+</script>
+
 </body>
 </html>
+```
